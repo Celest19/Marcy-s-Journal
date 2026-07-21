@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcy's Journal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/map.css">
+    <link rel="stylesheet" href="css/battle.css">
+    <link rel="stylesheet" href="css/ship.css">
+    <link rel="stylesheet" href="css/music.css">
+    <link rel="stylesheet" href="css/library.css">
+    <link rel="stylesheet" href="css/logros.css">
+    <link rel="stylesheet" href="css/desk.css">
+    <link rel="stylesheet" href="css/dice.css">
+    <link rel="stylesheet" href="css/frogfacts.css">
+    <link rel="stylesheet" href="css/todo.css">
+    <link rel="stylesheet" href="css/gems.css">
+    <link rel="stylesheet" href="css/puzzle.css">
+    <link rel="stylesheet" href="css/goldenfrogs.css">
+    <link rel="stylesheet" href="css/bessie.css">
+    <link rel="stylesheet" href="css/curio.css">
+    <link rel="stylesheet" href="css/firefly.css">
+    <link rel="stylesheet" href="css/campfire.css">
+    <link rel="stylesheet" href="css/weather.css">
+</head>
+
+<div id="achievementPopup" class="achievementPopup">
+
+    <img src="./assets/images/polly.png" id="achievementIcon">
+
+    <div class="achievementInfo">
+        <span class="achievementUnlocked">
+            LOGRO DESBLOQUEADO
+        </span>
+
+        <span id="achievementTitle">
+            Explorador de Amphibia
+        </span>
+    </div>
+
+</div>
+
+<body>
+
+    <!-- Intro: Oscurece pantalla al inicio -->
+    <div id="intro"></div>
+
+    <!-- Diario: Contenedor principal -->
+    <section id="journal">
+        <div id="cover">
+
+    <div class="spine"></div>
+
+    <div class="bookmark"></div>
+
+    <div class="title">
+        <h1>MARCY'S</h1>
+        <h1>JOURNAL</h1>
+        <p>A Guide to Amphibia</p>
+    </div>
+
+</div>
+
+        <div id="page">
+            <h2>Journal</h2>
+            <p id="typing"></p>
+            <button id="continue">Continue</button>
+            <div id="closeBook" title="Cerrar diario">✦</div>
+        </div>
+    </section>
+
+    <!-- Contenedor del Mapa -->
+    <!-- =========================
+        MAPA
+========================== -->
+
+<section id="mapContainer">
+
+    <div id="mapPaper">
+
+        <img
+            src="./assets/images/amphibia.jpg"
+            id="mapImage"
+            alt="Mapa de Amphibia">
+            <div id="hotspots">
+    <div class="hotspot" id="deskSpot" style="top:41%; left:50%;"></div>
+    <div class="hotspot" id="curioBoxSpot" style="top:12%; left:47%;"></div>
+    <div class="hotspot" style="top:20%; left:40%;" data-message="The Outskirts...Hola.
+    Si Marcy decidió traerte hasta aquí, ya eres alguien muy importante para ella.
+    Gracias por hacerla sonreír y por estar a su lado.
+    Nunca dejes de crear recuerdos con ella.
+    — Anne"></div>
+    <div class="hotspot" id="gemsSpot" style="top:20%; left:50%;"></div>
+    <div class="hotspot" id="puzzleSpot" style="top:15%; left:63%;"></div>
+    <div class="hotspot" id="todoSpot" style="top:24%; left:69%;"></div>
+    <div class="hotspot" style="top:25%; left:60%;"
+    data-message="Long Lawson...
+    🌱 Hop Pop
+    Marcy:
+    Siempre fuiste bienvenida en nuestra casa. Gracias por llenar Wartwood de curiosidad y alegría. No importa cuánto tiempo pase, aquí siempre tendrás una familia.
+    — Hop Pop"></div>
+    <div class="hotspot" style="top:28%; left:57%;"
+    data-message="Sarangundi...
+    🐸 Sprig
+    ¡Marcy!
+    ¿Lista para otra aventura? Todavía quedan lugares por explorar y un montón de historias por escribir. Gracias por ser una de mis mejores amigas.
+    — Sprig"></div>
+    <div class="hotspot" style="top:27%; left:65%;"
+    data-message="Rivertwix...
+    🌸 Polly
+    ¡Marcy!
+    Espero que nunca dejes de ser tan inteligente... aunque a veces pienses demasiado las cosas. Gracias por creer siempre en nosotros.
+    — Polly"></div>
+    <div class="hotspot" style="top:30%; left:75%;"
+    data-message="The Fiefdom of Kaeru...
+    ⚔ Sasha
+    Marcy...
+    Sé que no siempre fue fácil, pero nunca dejaste de ser mi amiga. Gracias por todos los recuerdos que compartimos.
+    — Sasha"></div>
+    <div class="hotspot" style="top:22%; left:43%;"
+    data-message="The Boiling Basin...
+    🍃 Anne
+    Marcy.
+    No importa en qué mundo estemos... siempre encontrarás un lugar a mi lado. Gracias por todas las aventuras que vivimos juntas.
+    — Anne"></div>
+    <div class="hotspot" id="diceSpot" style="top:28%; left:30%;"></div>
+    <div class="hotspot" style="top:35%; left:35%;"
+    data-message="The Barony of Frosch...
+    👑 Rey Andrias
+    Marcy.
+    Los libros guardan historias... pero las personas crean las mejores. Gracias por enseñarme que siempre existe una oportunidad para cambiar.
+    — Andrias"></div>
+    <div class="hotspot" id="newtopiaSpot" style="top:38%; left:47%;"></div>
+    <div class="hotspot" style="top:35%; left:68%;"
+    data-message="Olm Wood Forest...
+    ✨ Valeriana
+    Marcy.
+    El destino puede escribirse de muchas maneras. Me alegra que hayas encontrado personas con quienes recorrer ese camino.
+    — Valeriana"></div>
+    <div class="hotspot" id="shipSpot" style="top:48%; left:28%;"></div>
+    <div class="hotspot" style="top:48%; left:53%;" data-message="The Snail Tower...\n\n(tu recuerdo aquí)"></div>
+    <div class="hotspot" style="top:48%; left:58%;"
+    data-message="The Ruins of Despair...
+    🍄 Grime
+    Marcy.
+    Nunca fuiste una guerrera... pero demostraste más valentía que muchos soldados. Nunca olvides eso.
+    — Grime"></div>
+    <div class="hotspot" id="campfireSpot" style="top:50%; left:64%;"></div>
+    <div class="hotspot" style="top:54%; left:38%;"
+    data-message="Amygdala Woods...
+    🦋 Maddie
+    Marcy.
+    Hay una magia muy especial en quienes nunca dejan de imaginar. Espero que nunca pierdas esa parte de ti.
+    — Maddie"></div>
+    <div class="hotspot" id="fireflySpot" style="top:55%; left:44%;"></div>
+    <div class="hotspot" id="frogFactsSpot" style="top:58%; left:50%;"></div>
+    <div class="hotspot" id="darkWoodsSpot" style="top:65%; left:58%;"></div>
+    <div class="hotspot" style="top:50%; left:73%;"
+    data-message="Yeardrop...
+    🛡 General Yunan
+    ¡Marcy Wu!
+    Exploradora, estratega y heroína de Amphibia. Que tus próximas aventuras sean tan grandiosas como las primeras.
+    — Yunan"></div>
+    <div class="hotspot" style="top:62%; left:18%;"
+    data-message="Dewdrop Islands...
+    🌿 Ivy
+    Marcy.
+    Gracias por cuidar de Sprig cuando más lo necesitó. Siempre serás una amiga muy querida para todos nosotros.
+    — Ivy"></div>
+    <div class="hotspot" style="top:68%; left:30%;"
+    data-message="The Caecilian Coast...
+    🐛 Wally
+    Marcy.
+    Los mapas cambian... los caminos también. Pero los buenos recuerdos siempre encuentran el camino de vuelta.
+    — Wally"></div>
+    <div class="hotspot" id="bessieSpot" style="top:78%; left:50%;"></div>
+    <div class="hotspot" id="musicSpot" style="top:22%; left:72%;"></div>
+</div>
+<div id="goldenFrogs">
+    <div class="goldenFrog" id="frog-1" style="top:14%; left:44%;"></div>
+    <div class="goldenFrog" id="frog-2" style="top:22%; left:61%;"></div>
+    <div class="goldenFrog" id="frog-3" style="top:33%; left:20%;"></div>
+    <div class="goldenFrog" id="frog-4" style="top:41%; left:55%;"></div>
+    <div class="goldenFrog" id="frog-5" style="top:52%; left:33%;"></div>
+    <div class="goldenFrog" id="frog-6" style="top:58%; left:70%;"></div>
+    <div class="goldenFrog" id="frog-7" style="top:66%; left:46%;"></div>
+    <div class="goldenFrog" id="frog-8" style="top:73%; left:22%;"></div>
+    <div class="goldenFrog" id="frog-9" style="top:80%; left:60%;"></div>
+    <div class="goldenFrog" id="frog-10" style="top:88%; left:38%;"></div>
+</div>
+<div id="weatherLayer"></div>
+<div id="frogCounterBadge">🐸 0/10</div>
+<div id="mapStyleSwitcher">
+    <button class="styleBtn active" data-style="normal"></button>
+    <button class="styleBtn" data-style="parchment"></button>
+    <button class="styleBtn" data-style="sketch"></button>
+    <button class="styleBtn" data-style="night"></button>
+    <button id="weatherToggleBtn" title="Cambiar clima">☀️</button>
+</div>
+    </div>
+
+
+</section>
+<div id="chestIcon" title="Cofre del tesoro">
+    <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+        <!-- base del cofre -->
+        <rect x="8" y="38" width="84" height="45" rx="6" fill="#6b4423" stroke="#3a2414" stroke-width="3"/>
+        <!-- tapa -->
+        <path d="M8,38 Q8,10 50,10 Q92,10 92,38 Z" fill="#8b5a2f" stroke="#3a2414" stroke-width="3"/>
+        <!-- franja metálica tapa -->
+        <rect x="8" y="30" width="84" height="8" fill="#c9a24b" stroke="#3a2414" stroke-width="2"/>
+        <!-- franja metálica base -->
+        <rect x="8" y="60" width="84" height="8" fill="#c9a24b" stroke="#3a2414" stroke-width="2"/>
+        <!-- cerradura -->
+        <circle cx="50" cy="45" r="7" fill="#f2c94c" stroke="#3a2414" stroke-width="2"/>
+        <rect x="47" y="45" width="6" height="10" fill="#3a2414"/>
+    </svg>
+    <div id="achievementProgress">
+
+    <span id="achievementCounter">0/4</span>
+
+    <div class="progressBar">
+
+        <div id="progressFill"></div>
+
+    </div>
+</div>
+</div>
+<div id="scrollContainer">
+    <div id="scrollPaper">
+
+        <svg id="scrollSVG" viewBox="0 0 600 760" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="rollGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e3c37f"/>
+            <stop offset="45%" stop-color="#c19452"/>
+            <stop offset="100%" stop-color="#7a5527"/>
+        </linearGradient>
+        <linearGradient id="paperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f3e3ab"/>
+            <stop offset="55%" stop-color="#e6cb87"/>
+            <stop offset="100%" stop-color="#d3ac66"/>
+        </linearGradient>
+        <radialGradient id="gemGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ff7f6b"/>
+            <stop offset="100%" stop-color="#8f2416"/>
+        </radialGradient>
+    </defs>
+
+    <path d="M55,110
+             L82,90 L52,72 L80,55 L48,38 L60,20
+             L540,20 L552,38 L520,55 L548,72 L518,90 L545,110
+             L535,220 L548,260 L532,300 L550,340 L530,380 L549,420 L528,460 L547,500 L525,540 L546,580
+             L540,610
+             L520,626 L548,642 L518,658 L550,674 L520,690 L545,703
+             L60,703 L35,690 L60,674 L28,658 L58,642 L30,626
+             L60,610
+             L70,555 L48,510 L72,465 L46,420 L70,375 L44,330 L68,285 L42,240 L66,195 L40,155
+             L58,132 L38,113 L60,95 L36,76 Z"
+          fill="url(#paperGrad)" stroke="#3f2811" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- ===== TUBO SUPERIOR ===== -->
+    <rect x="35" y="20" width="530" height="72" rx="34" fill="url(#rollGrad)" stroke="#3f2811" stroke-width="4"/>
+    <path d="M75,30 Q300,42 525,30" fill="none" stroke="#3f2811" stroke-width="1.2" opacity=".45"/>
+    <path d="M75,56 Q300,68 525,56" fill="none" stroke="#3f2811" stroke-width="1.2" opacity=".45"/>
+    <path d="M75,80 Q300,90 525,80" fill="none" stroke="#3f2811" stroke-width="1.2" opacity=".45"/>
+
+    <circle cx="68" cy="56" r="33" fill="url(#rollGrad)" stroke="#3f2811" stroke-width="3.5"/>
+    <circle cx="68" cy="56" r="24" fill="none" stroke="#3f2811" stroke-width="1.5" opacity=".55"/>
+    <circle cx="68" cy="56" r="15" fill="none" stroke="#3f2811" stroke-width="1.5" opacity=".55"/>
+    <circle cx="68" cy="56" r="6" fill="none" stroke="#3f2811" stroke-width="1.5" opacity=".6"/>
+
+    <circle cx="532" cy="56" r="33" fill="url(#rollGrad)" stroke="#3f2811" stroke-width="3.5"/>
+    <circle cx="532" cy="56" r="27" fill="none" stroke="#bfe3ea" stroke-width="3"/>
+    <circle cx="532" cy="56" r="19" fill="none" stroke="#3f2811" stroke-width="1.5" opacity=".55"/>
+    <circle cx="532" cy="56" r="11" fill="none" stroke="#3f2811" stroke-width="1.5" opacity=".55"/>
+    <circle cx="532" cy="56" r="4" fill="none" stroke="#3f2811" stroke-width="1.5" opacity=".6"/>
+
+    <!-- ===== TUBO INFERIOR ===== -->
+    <rect x="35" y="628" width="530" height="72" rx="34" fill="url(#rollGrad)" stroke="#3f2811" stroke-width="4"/>
+    <path d="M75,640 Q300,628 525,640" fill="none" stroke="#3f2811" stroke-width="1.2" opacity=".45"/>
+    <path d="M75,664 Q300,652 525,664" fill="none" stroke="#3f2811" stroke-width="1.2" opacity=".45"/>
+    <path d="M75,688 Q300,676 525,688" fill="none" stroke="#3f2811" stroke-width="1.2" opacity=".45"/>
+
+    <circle cx="68" cy="664" r="33" fill="url(#rollGrad)" stroke="#3f2811" stroke-width="3.5"/>
+    <circle cx="68" cy="664" r="27" fill="none" stroke="#bfe3ea" stroke-width="3"/>
+    <circle cx="68" cy="664" r="19" fill="none" stroke="#3f2811" stroke-width="1.5" opacity=".55"/>
+    <circle cx="68" cy="664" r="11" fill="none" stroke="#3f2811" stroke-width="1.5" opacity=".55"/>
+    <circle cx="68" cy="664" r="4" fill="none" stroke="#3f2811" stroke-width="1.5" opacity=".6"/>
+
+    <circle cx="532" cy="664" r="33" fill="url(#rollGrad)" stroke="#3f2811" stroke-width="3.5"/>
+    <circle cx="532" cy="664" r="24" fill="none" stroke="#3f2811" stroke-width="1.5" opacity=".55"/>
+    <circle cx="532" cy="664" r="15" fill="none" stroke="#3f2811" stroke-width="1.5" opacity=".55"/>
+    <circle cx="532" cy="664" r="6" fill="none" stroke="#3f2811" stroke-width="1.5" opacity=".6"/>
+
+    <!-- remaches en espiral en el borde izquierdo, como la referencia -->
+    <g fill="none" stroke="#8a6a34" stroke-width="2">
+        <path d="M46,175 a8,8 0 1,1 -0.1,0"/>
+        <path d="M42,300 a9,9 0 1,1 -0.1,0"/>
+        <path d="M46,430 a8,8 0 1,1 -0.1,0"/>
+        <path d="M42,555 a9,9 0 1,1 -0.1,0"/>
+    </g>
+
+    <!-- gemas decorativas -->
+    <circle cx="530" cy="160" r="13" fill="url(#gemGrad)" stroke="#4a1208" stroke-width="2"/>
+    <circle cx="75" cy="210" r="10" fill="url(#gemGrad)" stroke="#4a1208" stroke-width="2"/>
+    <circle cx="525" cy="380" r="12" fill="url(#gemGrad)" stroke="#4a1208" stroke-width="2"/>
+
+    <!-- racimo floral rojo, esquina inferior derecha (como la referencia) -->
+    <g transform="translate(478,585)">
+        <ellipse cx="0" cy="-16" rx="12" ry="17" fill="url(#gemGrad)" stroke="#4a1208" stroke-width="2"/>
+        <ellipse cx="-15" cy="4" rx="12" ry="17" fill="url(#gemGrad)" stroke="#4a1208" stroke-width="2" transform="rotate(-35 -15 4)"/>
+        <ellipse cx="15" cy="4" rx="12" ry="17" fill="url(#gemGrad)" stroke="#4a1208" stroke-width="2" transform="rotate(35 15 4)"/>
+        <ellipse cx="0" cy="14" rx="12" ry="17" fill="url(#gemGrad)" stroke="#4a1208" stroke-width="2" transform="rotate(90 0 14)"/>
+    </g>
+
+    <!-- lineas de escritura decorativas -->
+    <g stroke="#a3813f" stroke-width="2" opacity=".4" stroke-linecap="round">
+        <path d="M150,225 Q220,220 290,227"/>
+        <path d="M150,290 Q230,285 320,292"/>
+        <path d="M150,475 Q240,470 340,477"/>
+    </g>
+</svg>
+        <div id="scrollContent">
+            <div id="quillIcon">
+                <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10,50 Q5,55 8,58 Q11,55 14,50 L40,20 Q45,10 55,5 Q50,15 42,22 L14,50 Z" fill="#e8e8e8" stroke="#3a2414" stroke-width="1.5"/>
+                    <path d="M40,20 L55,5" stroke="#3a2414" stroke-width="1.5"/>
+                    <circle cx="9" cy="54" r="2" fill="#3a2414"/>
+                </svg>
+            </div>
+            <p id="scrollText"></p>
+            <div id="closeScroll" title="Cerrar pergamino">✦</div>
+        </div>
+
+    </div>
+</div>
+<div id="battleContainer">
+    <div id="battleBox">
+
+        <h3 id="battleTitle">Un monstruo bloquea el camino...</h3>
+
+        <div id="monsterWrap">
+            <img id="monsterImg" src="./assets/images/darcy-cerebro.png" alt="Monstruo">
+        </div>
+
+        <div id="healthBarOuter">
+            <div id="healthBarInner"></div>
+        </div>
+        <p id="healthLabel">100 / 100</p>
+
+        <button id="attackBtn">⚔️ Atacar</button>
+
+        <div id="closeBattle" title="Huir">✦</div>
+
+    </div>
+</div>
+<div id="shipContainer">
+    <div id="shipBox">
+
+        <img id="shipImg" src="./assets/images/im_glad_to_see_you_again_too___sasharcy___by_belensan_art_dffdhq5-fullview.jpg" alt="Sasha y Marcy">
+
+        <p id="shipCaption">Como ellas, la distancia nunca fue rival para lo que sentían.</p>
+
+        <div id="closeShip" title="Cerrar">✦</div>
+
+    </div>
+</div>
+<div id="musicContainer">
+    <div id="musicBox">
+
+        <h3 id="musicTitle">Nuestra playlist secreta</h3>
+
+        <div id="songList">
+
+            <div class="songItem" data-src="./assets/audio/Calvin Harris - Outside (Official Video) ft. Ellie Goulding - Calvin Harris (320k).mp3">
+                <div class="songIcon">♪</div>
+                <div class="songInfo">
+                    <p class="songName">Outside</p>
+                    <p class="songNote">Una de tus canciones preferidas</p>
+                </div>
+                <button class="playBtn">
+                    <span class="iconPlay"></span>
+                    <span class="iconPause"><span></span><span></span></span>
+                </button>
+            </div>
+
+            <div class="songItem" data-src="./assets/audio//Katy Perry - Hot N Cold (Official Music Video) - Katy Perry (128k).mp3">
+                <div class="songIcon">♪</div>
+                <div class="songInfo">
+                    <p class="songName">Hot n cold</p>
+                    <p class="songNote">No sé si te siga gustando tanto como antes, pero es maravillosa</p>
+                </div>
+                <button class="playBtn">
+                    <span class="iconPlay"></span>
+                    <span class="iconPause"><span></span><span></span></span>
+                </button>
+            </div>
+
+            <div class="songItem" data-src="./assets/audio/Sean Paul - No Lie ft. Dua Lipa - Sean Paul (128k).mp3">
+                <div class="songIcon">♪</div>
+                <div class="songInfo">
+                    <p class="songName">No Lie</p>
+                    <p class="songNote">Una de Dua Lipa que sé que la has estado escuchando mas ultimamente</p>
+                </div>
+                <button class="playBtn">
+                    <span class="iconPlay"></span>
+                    <span class="iconPause"><span></span><span></span></span>
+                </button>
+            </div>
+
+        </div>
+
+        <audio id="audioPlayer"></audio>
+
+        <div id="closeMusic" title="Cerrar">✦</div>
+
+    </div>
+</div>
+<div id="miniPlayer">
+    <span class="miniPlayerIcon">♪</span>
+    <span id="miniPlayerName">Reproduciendo...</span>
+    <button id="miniPlayerBtn">
+        <span class="iconPlay"></span>
+        <span class="iconPause"><span></span><span></span></span>
+    </button>
+    <button id="nextTrackBtn" title="Siguiente canción">
+        <span class="nextIcon"></span>
+    </button>
+    <div id="miniPlayerClose">✕</div>
+</div>
+<div id="libraryContainer">
+    <div id="libraryBox">
+
+        <h3 id="libraryTitle">La Biblioteca Real de Newtopia</h3>
+        <p id="libraryHint">Elige un libro para leer</p>
+
+        <div class="shelf">
+
+            <div class="book" data-color="#7a2b2b" data-message="Hace mucho tiempo, tres ranas protegieron la poderosa Caja de Calamidad y las tres gemas que ocultaba. Con el paso de los siglos, la caja terminó llegando a la Tierra.
+            Anne, Sasha y Marcy fueron transportadas a Amphibia, donde cada una recorrió un camino distinto. Entre nuevos amigos, peligros y descubrimientos, aprendieron el verdadero significado de la amistad, la confianza y el sacrificio.
+            Cuando el Rey Andrias y el Núcleo amenazaron ambos mundos, las tres unieron fuerzas para detenerlos. Tras la victoria, las gemas perdieron su poder y las amigas regresaron a casa, llevando para siempre los recuerdos de Amphibia.">
+            <span class="bookLabel">Historia</span>
+        </div>
+
+            <div class="book" data-color="#2b5a3d" data-message="La cultura de Amphibia está profundamente ligada a la naturaleza y a las antiguas tradiciones. Sus aldeas y ciudades se construyen con madera, piedra y enormes plantas, integrándose con el entorno.
+            La música, los festivales y la gastronomía ocupan un lugar especial. Cada región conserva celebraciones, recetas y costumbres propias que reflejan su historia y diversidad.
+            El arte y los antiguos manuscritos preservan las leyendas de héroes, criaturas ancestrales y la misteriosa Caja de Calamidad, manteniendo vivo el legado de Amphibia para las futuras generaciones.">
+            <span class="bookLabel">Cultura</span>
+        </div>
+
+            <div class="book" data-color="#2b4a7a" data-message="Aunque gran parte de Amphibia conserva un estilo tradicional, bajo sus ruinas se oculta una tecnología muy avanzada creada por una antigua civilización. Muchos de sus secretos permanecieron olvidados durante siglos.
+            La ciudad de Newtopia destaca por sus inventos, bibliotecas y laboratorios, donde la ingeniería y el conocimiento impulsaron grandes descubrimientos. Algunos artefactos son capaces de almacenar energía, activar mecanismos o aprovechar el poder de la Caja de Calamidad.
+            La combinación entre tecnología ancestral y magia convirtió a Amphibia en un reino lleno de misterios, donde el pasado aún guarda secretos capaces de cambiar el destino de todo un mundo.">
+            <span class="bookLabel">Tecnología</span>
+        </div>
+        <div class="book" data-color="#6b4423" data-message="Amphibia alberga una enorme variedad de criaturas, desde pequeñas especies inofensivas hasta gigantescos depredadores adaptados a pantanos, bosques, montañas y cavernas.
+        Muchas poseen habilidades sorprendentes, como camuflarse, producir veneno, generar electricidad o desplazarse a gran velocidad. Algunas han sido domesticadas para ayudar en el transporte, la agricultura o los viajes entre regiones.
+        Estas criaturas forman parte del equilibrio natural del reino y aparecen con frecuencia en antiguas leyendas, convirtiéndose en un símbolo de la riqueza y diversidad del mundo de Amphibia.">
+        <span class="bookLabel">Criaturas</span>
+        </div>
+
+            <div class="book" data-color="#a13d3d" data-message="Querida Marcy:
+            Siempre has sido alguien capaz de encontrar magia donde otros solo ven un camino más. Tu curiosidad, tu inteligencia y tu enorme corazón son parte de lo que te hace tan especial.
+            Quería aprovechar este pequeño rincón de Amphibia para decirte gracias. Gracias por inspirar tantas sonrisas y por hacer que este mundo significara tanto para mí.
+            En este cumpleaños solo deseo que seas muy feliz, que nunca pierdas esa chispa que te hace única y que cada día te regale una nueva aventura.
+            Feliz cumpleaños, Marcy.
+            Con cariño,
+            Tu Anne. ❤️"><span class="bookLabel">Marcy</span>
+        </div>
+
+        </div>
+
+        <div id="closeLibrary" title="Cerrar">✦</div>
+
+    </div>
+</div>
+<div id="deskContainer">
+    <div id="deskBox">
+
+        <h3 id="deskTitle">El Escritorio de Marcy</h3>
+
+        <div id="deskSurface">
+
+            <div class="deskItem" id="item-book" style="top:15%; left:12%;" title="Un libro">
+                <svg viewBox="0 0 60 60"><rect x="8" y="6" width="44" height="48" rx="3" fill="#7a2b2b" stroke="#3a1414" stroke-width="2.5"/><line x1="16" y1="16" x2="44" y2="16" stroke="#e8d9b0" stroke-width="2"/><line x1="16" y1="24" x2="44" y2="24" stroke="#e8d9b0" stroke-width="2"/><line x1="16" y1="32" x2="44" y2="32" stroke="#e8d9b0" stroke-width="2"/><rect x="38" y="2" width="6" height="14" fill="#d6b36b"/></svg>
+            </div>
+
+            <div class="deskItem" id="item-map" style="top:55%; left:8%;" title="Un mapa">
+                <svg viewBox="0 0 60 60"><rect x="6" y="10" width="48" height="40" rx="2" fill="#e6cb87" stroke="#5c3c1c" stroke-width="2.5"/><path d="M20,10 L20,50 M40,10 L40,50" stroke="#5c3c1c" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="30" cy="30" r="4" fill="#a13d3d" stroke="#3a1414" stroke-width="1.5"/></svg>
+            </div>
+
+            <div class="deskItem" id="item-dice" style="top:20%; left:78%;" title="Unos dados">
+                <svg viewBox="0 0 60 60"><rect x="6" y="20" width="26" height="26" rx="4" fill="#f4ebd4" stroke="#3a1414" stroke-width="2.5" transform="rotate(-8 19 33)"/><rect x="28" y="12" width="26" height="26" rx="4" fill="#f4ebd4" stroke="#3a1414" stroke-width="2.5" transform="rotate(6 41 25)"/><circle cx="16" cy="30" r="2.2" fill="#3a1414"/><circle cx="24" cy="38" r="2.2" fill="#3a1414"/><circle cx="36" cy="18" r="2.2" fill="#3a1414"/><circle cx="44" cy="26" r="2.2" fill="#3a1414"/><circle cx="40" cy="22" r="2.2" fill="#3a1414"/></svg>
+            </div>
+
+            <div class="deskItem" id="item-quill" style="top:12%; left:45%;" title="Una pluma">
+                <svg viewBox="0 0 60 60"><path d="M12,52 Q8,56 10,58 Q13,56 16,52 L42,20 Q47,10 55,5 Q50,15 42,22 L16,52 Z" fill="#e8e8e8" stroke="#3a1414" stroke-width="1.8"/><path d="M42,20 L55,5" stroke="#3a1414" stroke-width="1.8"/><ellipse cx="12" cy="55" rx="10" ry="4" fill="#3a1414" opacity=".25"/></svg>
+            </div>
+
+            <div class="deskItem" id="item-photo" style="top:60%; left:42%;" title="Una foto">
+                <svg viewBox="0 0 60 60"><rect x="6" y="4" width="48" height="52" fill="#fdfdfa" stroke="#c9b98a" stroke-width="2" transform="rotate(-6 30 30)"/><rect x="11" y="9" width="38" height="32" fill="#8fa96c" transform="rotate(-6 30 25)"/></svg>
+            </div>
+
+            <div class="deskItem" id="item-headphones" style="top:60%; left:75%;" title="Unos audífonos">
+                <svg viewBox="0 0 60 60"><path d="M12,32 Q12,10 30,10 Q48,10 48,32" fill="none" stroke="#3a1414" stroke-width="4" stroke-linecap="round"/><rect x="6" y="30" width="12" height="20" rx="5" fill="#a13d3d" stroke="#3a1414" stroke-width="2"/><rect x="42" y="30" width="12" height="20" rx="5" fill="#a13d3d" stroke="#3a1414" stroke-width="2"/></svg>
+            </div>
+
+            <div class="deskItem" id="item-frog" style="top:30%; left:62%;" title="Una rana de madera">
+                <svg viewBox="0 0 60 60"><ellipse cx="30" cy="38" rx="20" ry="14" fill="#8b5a2f" stroke="#3a1414" stroke-width="2.5"/><circle cx="20" cy="24" r="8" fill="#8b5a2f" stroke="#3a1414" stroke-width="2.5"/><circle cx="40" cy="24" r="8" fill="#8b5a2f" stroke="#3a1414" stroke-width="2.5"/><circle cx="20" cy="22" r="3" fill="#3a1414"/><circle cx="40" cy="22" r="3" fill="#3a1414"/><path d="M20,42 Q30,48 40,42" fill="none" stroke="#3a1414" stroke-width="2"/></svg>
+            </div>
+
+            <div class="deskItem" id="item-gem" style="top:78%; left:58%;" title="Una gema">
+                <svg viewBox="0 0 60 60"><polygon points="30,6 46,22 38,52 22,52 14,22" fill="url(#deskGemGrad)" stroke="#3a1414" stroke-width="2.5"/><defs><linearGradient id="deskGemGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7fd8ff"/><stop offset="100%" stop-color="#2a7fa8"/></linearGradient></defs></svg>
+            </div>
+
+        </div>
+
+        <div id="closeDesk" title="Cerrar">✦</div>
+
+    </div>
+</div>
+<div id="diceContainer">
+    <div id="diceBox">
+
+        <h3 id="diceTitle">Lanza el D20</h3>
+
+        <div id="d20Wrap">
+            <svg id="d20SVG" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,4 90,27 90,73 50,96 10,73 10,27"
+                    fill="#7a2b2b" stroke="#3a1414" stroke-width="3" stroke-linejoin="round"/>
+                <polygon points="50,4 90,27 50,50 10,27" fill="#9a3a3a" stroke="#3a1414" stroke-width="2"/>
+                <polygon points="10,27 50,50 10,73" fill="#6b2424" stroke="#3a1414" stroke-width="2"/>
+                <polygon points="90,27 90,73 50,50" fill="#6b2424" stroke="#3a1414" stroke-width="2"/>
+                <polygon points="50,50 90,73 50,96" fill="#8a3232" stroke="#3a1414" stroke-width="2"/>
+                <polygon points="50,50 50,96 10,73" fill="#7a2b2b" stroke="#3a1414" stroke-width="2"/>
+                <text id="d20Number" x="50" y="58" text-anchor="middle" font-size="26" font-family="Cinzel, serif" fill="#f4ebd4">?</text>
+            </svg>
+        </div>
+
+        <p id="diceResultText"></p>
+
+        <button id="rollBtn">🎲 Lanzar dado</button>
+
+        <div id="closeDice" title="Cerrar">✦</div>
+
+    </div>
+</div>
+<div id="frogFactsContainer">
+    <div id="frogFactsBox">
+
+        <h3 id="frogFactsTitle">🐸 Frog Facts</h3>
+
+        <div id="frogIconWrap">
+            <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="58" rx="34" ry="24" fill="#6fa858" stroke="#2e4a24" stroke-width="4"/>
+                <circle cx="30" cy="34" r="14" fill="#6fa858" stroke="#2e4a24" stroke-width="4"/>
+                <circle cx="70" cy="34" r="14" fill="#6fa858" stroke="#2e4a24" stroke-width="4"/>
+                <circle cx="30" cy="30" r="5" fill="#2e2e2e"/>
+                <circle cx="70" cy="30" r="5" fill="#2e2e2e"/>
+                <path d="M32,64 Q50,74 68,64" fill="none" stroke="#2e4a24" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <p id="frogFactText">Haz clic en "Nuevo dato" para descubrir una curiosidad.</p>
+
+        <button id="newFactBtn">🍃 Nuevo dato</button>
+
+        <p id="frogFactCounter"></p>
+
+        <div id="closeFrogFacts" title="Cerrar">✦</div>
+
+    </div>
+</div>
+<div id="todoContainer">
+    <div id="todoPaper">
+
+        <h3 id="todoTitle">Lista de tareas</h3>
+
+        <ul id="todoList">
+            <li class="todoItem" data-id="wartwood">
+                <span class="checkbox"></span>
+                <span class="todoLabel">Explore Wartwood</span>
+            </li>
+            <li class="todoItem" data-id="froglang">
+                <span class="checkbox"></span>
+                <span class="todoLabel">Learn Frog Language</span>
+            </li>
+            <li class="todoItem" data-id="monster">
+                <span class="checkbox"></span>
+                <span class="todoLabel">Defeat Giant Monster</span>
+            </li>
+            <li class="todoItem" data-id="library">
+                <span class="checkbox"></span>
+                <span class="todoLabel">Visit Newtopia Library</span>
+            </li>
+            <li class="todoItem" data-id="puzzle">
+                <span class="checkbox"></span>
+                <span class="todoLabel">Solve Ancient Puzzle</span>
+            </li>
+        </ul>
+
+        <div id="closeTodo" title="Cerrar">✦</div>
+
+    </div>
+</div>
+<div id="gemsContainer">
+    <div id="gemsBox">
+
+        <h3 id="gemsTitle">Encuentra las tres gemas</h3>
+        <p id="gemsHint">Están escondidas entre el desorden...</p>
+
+        <div id="gemScene">
+
+            <svg id="clutterSVG" viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="0" width="500" height="340" fill="#6b4423"/>
+                <rect x="20" y="200" width="90" height="110" fill="#8b5a2f" stroke="#3a2414" stroke-width="3"/>
+                <rect x="30" y="215" width="70" height="8" fill="#c9a24b" opacity=".6"/>
+                <rect x="150" y="240" width="60" height="70" fill="#7a4c26" stroke="#3a2414" stroke-width="3"/>
+                <ellipse cx="330" cy="290" rx="50" ry="20" fill="#4a3016"/>
+                <path d="M300,290 Q305,220 290,180 M330,290 Q335,210 320,170 M360,290 Q365,225 350,190" fill="none" stroke="#3a5c2a" stroke-width="6" stroke-linecap="round"/>
+                <ellipse cx="290" cy="178" rx="16" ry="10" fill="#4a7a35"/>
+                <ellipse cx="320" cy="168" rx="18" ry="11" fill="#568a3f"/>
+                <ellipse cx="350" cy="188" rx="15" ry="9" fill="#4a7a35"/>
+                <circle cx="420" cy="250" r="26" fill="#c9d9d6" opacity=".5" stroke="#8ea19e" stroke-width="2"/>
+                <rect x="405" y="245" width="30" height="45" fill="#c9d9d6" opacity=".35" stroke="#8ea19e" stroke-width="2"/>
+                <rect x="60" y="60" width="130" height="90" fill="#5c3c1c" stroke="#3a2414" stroke-width="3"/>
+                <line x1="60" y1="90" x2="190" y2="90" stroke="#3a2414" stroke-width="2"/>
+                <line x1="60" y1="120" x2="190" y2="120" stroke="#3a2414" stroke-width="2"/>
+                <rect x="230" y="40" width="18" height="110" fill="#7a2b2b" stroke="#3a1414" stroke-width="2"/>
+                <rect x="252" y="55" width="18" height="95" fill="#2b5a3d" stroke="#1e3a26" stroke-width="2"/>
+                <rect x="274" y="45" width="18" height="105" fill="#3a4a7a" stroke="#242e4a" stroke-width="2"/>
+            </svg>
+
+            <div class="gemSpot" id="gem-blue" data-color="blue" style="top:47%; left:22%;">
+                <svg viewBox="0 0 40 40"><polygon points="20,4 32,16 26,36 14,36 8,16" fill="#3a8fd6" stroke="#1a3a5a" stroke-width="2"/></svg>
+            </div>
+
+            <div class="gemSpot" id="gem-green" data-color="green" style="top:16%; left:58%;">
+                <svg viewBox="0 0 40 40"><polygon points="20,4 32,16 26,36 14,36 8,16" fill="#3fae5c" stroke="#1a4a2a" stroke-width="2"/></svg>
+            </div>
+
+            <div class="gemSpot" id="gem-pink" data-color="pink" style="top:60%; left:78%;">
+                <svg viewBox="0 0 40 40"><polygon points="20,4 32,16 26,36 14,36 8,16" fill="#e067a3" stroke="#7a2a52" stroke-width="2"/></svg>
+            </div>
+
+        </div>
+
+        <p id="gemsCounter">0 / 3 gemas encontradas</p>
+
+        <div id="closeGems" title="Cerrar">✦</div>
+
+    </div>
+</div>
+<div id="puzzleContainer">
+    <div id="puzzleBox">
+
+        <h3 id="puzzleTitle">Arma el recuerdo</h3>
+        <p id="puzzleHint">Haz clic en dos piezas para intercambiarlas</p>
+
+        <div id="puzzleGrid"></div>
+
+        <div id="closePuzzle" title="Cerrar">✦</div>
+
+    </div>
+</div>
+<div id="bessieContainer">
+    <div id="bessieBox">
+
+        <h3 id="bessieTitle">Toe Dig Swamp</h3>
+        <p id="bessieHint">¿Puedes encontrar a Bessie?</p>
+
+        <div id="swampScene">
+
+            <svg id="swampSVG" viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="0" width="500" height="340" fill="#4a5c3a"/>
+                <ellipse cx="120" cy="280" rx="90" ry="30" fill="#3a4a2c"/>
+                <ellipse cx="350" cy="300" rx="110" ry="26" fill="#3a4a2c"/>
+                <ellipse cx="250" cy="260" rx="140" ry="35" fill="#556b40" opacity=".7"/>
+
+                <g opacity=".9">
+                    <path d="M60,300 Q65,220 50,160" fill="none" stroke="#2e3a20" stroke-width="8" stroke-linecap="round"/>
+                    <ellipse cx="50" cy="155" rx="22" ry="14" fill="#4a7a35"/>
+                    <path d="M150,310 Q158,240 145,190" fill="none" stroke="#2e3a20" stroke-width="7" stroke-linecap="round"/>
+                    <ellipse cx="145" cy="185" rx="18" ry="12" fill="#568a3f"/>
+                    <path d="M420,300 Q428,230 415,175" fill="none" stroke="#2e3a20" stroke-width="8" stroke-linecap="round"/>
+                    <ellipse cx="415" cy="170" rx="20" ry="13" fill="#4a7a35"/>
+                    <path d="M330,320 Q338,260 325,220" fill="none" stroke="#2e3a20" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="325" cy="215" rx="15" ry="10" fill="#568a3f"/>
+                </g>
+
+                <g fill="#6b8a4a" opacity=".8">
+                    <path d="M200,300 Q210,270 200,250 Q190,270 200,300"/>
+                    <path d="M230,310 Q240,280 230,255 Q220,280 230,310"/>
+                    <path d="M260,300 Q270,275 258,250 Q250,275 260,300"/>
+                </g>
+
+                <ellipse cx="100" cy="80" rx="60" ry="20" fill="#e8e4d8" opacity=".25"/>
+                <ellipse cx="380" cy="60" rx="70" ry="24" fill="#e8e4d8" opacity=".2"/>
+
+                <circle cx="90" cy="200" r="4" fill="#c9d9a8" opacity=".6"/>
+                <circle cx="380" cy="230" r="3" fill="#c9d9a8" opacity=".6"/>
+                <circle cx="270" cy="150" r="4" fill="#c9d9a8" opacity=".5"/>
+            </svg>
+
+            <div id="bessieHidden" title="???">
+                <svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="50" cy="45" rx="42" ry="20" fill="#7a8f6a" stroke="#3a4a2c" stroke-width="3"/>
+                    <path d="M18,45 Q0,35 6,20 Q16,28 22,38" fill="#7a8f6a" stroke="#3a4a2c" stroke-width="3"/>
+                    <circle cx="10" cy="24" r="3" fill="#2e2e2e"/>
+                    <ellipse cx="50" cy="50" rx="30" ry="8" fill="#5c6b4a" opacity=".5"/>
+                </svg>
+            </div>
+
+        </div>
+
+        <p id="bessieResult"></p>
+
+        <div id="closeBessie" title="Cerrar">✦</div>
+
+    </div>
+</div>
+<div id="curioContainer">
+    <div id="curioBox">
+
+        <h3 id="curioTitle">Mold Rot Forest</h3>
+        <p id="curioSubtitle">Caja de curiosidades</p>
+
+        <div id="curioIconWrap">
+            <svg viewBox="0 0 90 80" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="30" width="70" height="42" rx="4" fill="#6b4423" stroke="#3a2414" stroke-width="3"/>
+                <path d="M10,30 Q45,10 80,30 Z" fill="#8b5a2f" stroke="#3a2414" stroke-width="3"/>
+                <rect x="10" y="26" width="70" height="8" fill="#c9a24b" stroke="#3a2414" stroke-width="2"/>
+                <circle cx="45" cy="42" r="5" fill="#f2c94c" stroke="#3a2414" stroke-width="1.5"/>
+            </svg>
+        </div>
+
+        <p id="curioLabel">¿Sabías que...?</p>
+        <p id="curioText"></p>
+
+        <button id="nextCurioBtn">🍂 Siguiente dato</button>
+
+        <div id="closeCurio" title="Cerrar">✦</div>
+
+    </div>
+</div>
+<div id="fireflyContainer">
+    <div id="fireflyBox">
+
+        <h3 id="fireflyTitle">The Blood Swamp</h3>
+        <p id="fireflyHint">Pasa el cursor sobre las luciérnagas...</p>
+
+        <div id="fireflyScene">
+
+            <div class="firefly" style="top:20%; left:15%;" data-msg="La aventura siempre vale la pena."></div>
+            <div class="firefly" style="top:55%; left:30%;" data-msg="Los amigos hacen cualquier lugar un hogar."></div>
+            <div class="firefly" style="top:35%; left:55%;" data-msg="Gracias por llegar hasta aquí."></div>
+            <div class="firefly" style="top:70%; left:70%;" data-msg="Cada camino recorrido merece ser recordado."></div>
+            <div class="firefly" style="top:15%; left:75%;" data-msg="Lo mejor de una aventura es con quién la compartes."></div>
+            <div class="firefly" style="top:80%; left:45%;" data-msg="Nunca dejes de explorar."></div>
+
+            <p id="fireflyMessage"></p>
+
+        </div>
+
+        <div id="closeFirefly" title="Cerrar">✦</div>
+
+    </div>
+</div>
+<div id="campfireContainer">
+    <div id="campfireBox">
+
+        <svg id="campfireSVG" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="500" height="300" fill="#0d1a10"/>
+
+            <g id="silhouettes" fill="#0a140c">
+                <ellipse cx="60" cy="230" rx="22" ry="34"/>
+                <circle cx="60" cy="188" r="14"/>
+                <ellipse cx="130" cy="235" rx="20" ry="30"/>
+                <circle cx="130" cy="198" r="13"/>
+                <ellipse cx="370" cy="235" rx="20" ry="30"/>
+                <circle cx="370" cy="198" r="13"/>
+                <ellipse cx="440" cy="230" rx="22" ry="34"/>
+                <circle cx="440" cy="188" r="14"/>
+                <path d="M195,260 L215,220 L235,260 Z"/>
+                <path d="M265,260 L285,215 L305,260 Z"/>
+            </g>
+
+            <ellipse cx="250" cy="255" rx="60" ry="14" fill="#3a2414"/>
+            <path d="M215,255 L235,235 L250,255 L265,232 L285,255" fill="none" stroke="#5c3c1c" stroke-width="6" stroke-linecap="round"/>
+
+            <g id="flames">
+                <path class="flame flame1" d="M250,255 Q235,210 250,175 Q260,205 270,190 Q275,220 250,255 Z" fill="#f2c94c"/>
+                <path class="flame flame2" d="M250,255 Q240,220 250,195 Q258,215 265,205 Q268,230 250,255 Z" fill="#e8622c"/>
+                <path class="flame flame3" d="M250,255 Q245,230 250,215 Q255,228 258,222 Q258,240 250,255 Z" fill="#f7e08a"/>
+            </g>
+
+            <circle cx="250" cy="200" r="120" fill="url(#glowGrad)" opacity=".5"/>
+            <defs>
+                <radialGradient id="glowGrad" cx="50%" cy="70%" r="50%">
+                    <stop offset="0%" stop-color="#f2c94c" stop-opacity=".4"/>
+                    <stop offset="100%" stop-color="#f2c94c" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+        </svg>
+
+        <div id="campfireContent">
+
+            <h3 id="campfireTitle">El viaje llega a su fin...</h3>
+
+            <p id="campfireStory"></p>
+
+            <button id="hearStoryBtn">🔥 Escuchar la última historia</button>
+
+        </div>
+
+        <div id="closeCampfire" title="Cerrar">✦</div>
+
+    </div>
+</div>
+
+<audio id="campfireAudio" loop>
+    <source src="./assets/audio/Amphibia Season 2 End Credits - Luz Plantar (128k).mp3" type="audio/mpeg">
+</audio>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/cofre.js"></script>
+    <script src="js/battle.js"></script>
+    <script src="js/hotspots.js"></script>
+    <script src="js/ship.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/library.js"></script>
+    <script src="js/desk.js"></script>
+    <script src="js/dice.js"></script>
+    <script src="js/frogsfacts.js"></script>
+    <script src="js/todo.js"></script>
+    <script src="js/gems.js"></script>
+    <script src="js/puzzle.js"></script>
+    <script src="js/goldenfrogs.js"></script>
+    <script src="js/bessie.js"></script>
+    <script src="js/curio.js"></script>
+    <script src="js/firefly.js"></script>
+    <script src="js/campfire.js"></script>
+    <script src="js/mapstyle.js"></script>
+    <script src="js/weather.js"></script>
+</body>
+</html>

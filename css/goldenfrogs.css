@@ -1,0 +1,107 @@
+#goldenFrogs{
+
+    position:absolute;
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+.goldenFrog{
+
+    position:absolute;
+
+    width:13px;
+    height:13px;
+
+    transform:translate(-50%,-50%);
+
+    cursor:pointer;
+
+    pointer-events:auto;
+
+    background:radial-gradient(circle at 35% 30%, #f7e08a, #c9962e);
+    border-radius:50% 50% 45% 45%;
+
+    opacity:.45;
+
+    box-shadow:0 0 3px rgba(0,0,0,.4);
+
+    transition:transform .2s, opacity .2s;
+
+}
+.goldenFrog::before,
+.goldenFrog::after{
+
+    content:"";
+
+    position:absolute;
+    top:-3px;
+
+    width:5px;
+    height:5px;
+
+    background:#c9962e;
+    border-radius:50%;
+
+}
+
+.goldenFrog::before{ left:0px; }
+.goldenFrog::after{ right:0px; }
+
+.goldenFrog:hover{
+
+    opacity:.8;
+    transform:translate(-50%,-50%) scale(1.3);
+
+}
+
+.goldenFrog.found{
+
+    opacity:1;
+    pointer-events:none;
+
+    animation:frogSparkle .6s ease;
+
+    box-shadow:0 0 10px #f7e08a, 0 0 18px #f2c94c;
+
+}
+
+@keyframes frogSparkle{
+
+    0%{ transform:translate(-50%,-50%) scale(1); }
+    50%{ transform:translate(-50%,-50%) scale(2); filter:brightness(1.8); }
+    100%{ transform:translate(-50%,-50%) scale(1.4); }
+
+}
+
+#frogCounterBadge{
+
+    position:fixed;
+    top:20px;
+    right:20px;
+
+    padding:8px 16px;
+
+    background:rgba(58,36,20,.85);
+    border:2px solid #d6b36b;
+    border-radius:20px;
+
+    color:#f4ebd4;
+    font-family:"Patrick Hand",cursive;
+    font-size:15px;
+
+    z-index:90;
+
+    box-shadow:0 6px 14px rgba(0,0,0,.4);
+
+    display:none;
+
+}
+
+#mapContainer.show ~ #frogCounterBadge,
+#frogCounterBadge.show{
+
+    display:block;
+
+}

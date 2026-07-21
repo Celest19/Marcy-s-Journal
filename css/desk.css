@@ -1,0 +1,187 @@
+#deskContainer{
+
+    display:none;
+
+    position:fixed;
+    inset:0;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:120;
+
+    background:rgba(0,0,0,.7);
+
+}
+
+#deskContainer.show{
+
+    display:flex;
+
+}
+
+#deskBox{
+
+    position:relative;
+
+    width:560px;
+    max-width:90vw;
+    padding:30px;
+
+    background:linear-gradient(#f5ecd0,#e8ddb8);
+    border:4px solid #3f2811;
+    border-radius:16px;
+
+    text-align:center;
+
+    box-shadow:0 30px 60px rgba(0,0,0,.5);
+
+    transform:scale(.85);
+    opacity:0;
+
+    transition:.5s cubic-bezier(.22,.61,.36,1);
+
+}
+
+#deskContainer.show #deskBox{
+
+    transform:scale(1);
+    opacity:1;
+
+}
+
+#deskTitle{
+
+    font-family:"Cinzel",serif;
+    font-size:20px;
+    color:#3f2811;
+    margin-bottom:18px;
+
+}
+
+#deskSurface{
+
+    position:relative;
+
+    width:100%;
+    aspect-ratio:5/4;
+
+    background:
+
+    repeating-linear-gradient(90deg, #8b5a2f 0px, #8b5a2f 40px, #7a4c26 41px, #7a4c26 42px),
+    linear-gradient(#8b5a2f,#6b4423);
+
+    border:6px solid #4a2f16;
+    border-radius:10px;
+
+    box-shadow:inset 0 0 40px rgba(0,0,0,.35);
+
+}
+
+.deskItem{
+
+    position:absolute;
+
+    width:60px;
+    height:60px;
+
+    transform:translate(-50%,-50%);
+
+    cursor:pointer;
+
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));
+
+    transition:transform .25s, filter .25s;
+
+}
+
+.deskItem:hover{
+
+    transform:translate(-50%,-50%) scale(1.18) rotate(-4deg);
+
+    filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)) brightness(1.1);
+
+}
+
+.deskItem svg{
+
+    width:100%;
+    height:100%;
+
+}
+
+#closeDesk{
+
+    position:absolute;
+    top:-16px;
+    right:-16px;
+
+    width:38px;
+    height:38px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#5c4a2f;
+    border:3px solid #f4ebd4;
+    border-radius:50%;
+
+    color:#f4ebd4;
+    font-size:20px;
+
+    cursor:pointer;
+
+    box-shadow:0 6px 14px rgba(0,0,0,.5);
+
+    transition:.25s;
+
+}
+
+#closeDesk:hover{
+
+    background:#7a6440;
+    transform:scale(1.15) rotate(90deg);
+
+}
+
+/*====================================================
+
+RESPONSIVE — iconos escalados en vez de encoger todo
+el tablero con transform, para que no se amontonen
+
+====================================================*/
+
+@media (min-width: 381px) and (max-width: 600px){
+
+    #deskSurface{
+
+        transform:none !important;
+
+    }
+
+    .deskItem{
+
+        width:38px !important;
+        height:38px !important;
+
+    }
+
+}
+
+@media (max-width: 380px){
+
+    #deskSurface{
+
+        transform:none !important;
+
+    }
+
+    .deskItem{
+
+        width:30px !important;
+        height:30px !important;
+
+    }
+
+}

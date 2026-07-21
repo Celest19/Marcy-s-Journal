@@ -1,0 +1,164 @@
+.achievementPopup{
+
+    position:fixed;
+
+    top:25px;
+    right:-450px;
+
+    width:360px;
+    height:90px;
+
+    background:rgba(20,20,20,.95);
+
+    border-left:6px solid #d8b15a;
+
+    border-radius:10px;
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    padding:15px;
+
+    box-shadow:0 0 25px rgba(0,0,0,.5);
+
+    transition:.6s;
+
+    z-index:999999;
+}
+
+.achievementPopup.show{
+
+    right:25px;
+
+}
+
+#achievementIcon{
+
+    width:55px;
+    height:55px;
+
+}
+
+.achievementInfo{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.achievementUnlocked{
+
+    color:#c6c6c6;
+
+    font-size:13px;
+
+    letter-spacing:2px;
+
+}
+
+#achievementTitle{
+
+    color:white;
+
+    font-size:21px;
+
+    margin-top:6px;
+
+    font-family:"Cinzel", serif;
+
+}
+#achievementProgress{
+
+    position:absolute;
+
+    top:105%;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:170px;
+
+}
+
+#achievementCounter{
+
+    color:white;
+
+    font-family:"Cinzel",serif;
+
+    font-size:14px;
+
+    text-shadow:2px 2px 5px black;
+
+}
+
+.progressBar{
+
+    height:14px;
+
+    background:#3b3227;
+
+    border:2px solid #d7b35d;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    margin-top:5px;
+
+}
+
+#progressFill{
+
+    width:0%;
+
+    height:100%;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        90deg,
+        #ffef87,
+        #dca638
+    );
+
+    transition:width .5s;
+
+}
+/*====================================================
+RESPONSIVE ACHIEVEMENT POPUP
+====================================================*/
+
+@media (max-width: 600px) {
+    .achievementPopup {
+        /* Ajustamos el ancho para que quepa en móviles */
+        width: 90vw !important; 
+        right: -100% !important; /* Lo ocultamos completamente fuera de pantalla */
+        top: 15px !important;
+        padding: 10px !important;
+        gap: 12px !important;
+    }
+
+    .achievementPopup.show {
+        right: 5vw !important; /* Lo posicionamos a 5% del borde derecho */
+    }
+
+    #achievementIcon {
+        width: 45px !important;
+        height: 45px !important;
+    }
+
+    #achievementTitle {
+        font-size: 16px !important;
+    }
+
+    .achievementUnlocked {
+        font-size: 11px !important;
+    }
+
+    #achievementProgress {
+        width: 140px !important;
+    }
+}

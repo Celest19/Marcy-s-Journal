@@ -1,0 +1,167 @@
+#puzzleContainer{
+
+    display:none;
+
+    position:fixed;
+    inset:0;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:120;
+
+    background:rgba(0,0,0,.7);
+
+}
+
+#puzzleContainer.show{
+
+    display:flex;
+
+}
+
+#puzzleBox{
+
+    position:relative;
+
+    width:380px;
+    max-width:88vw;
+    padding:28px;
+
+    background:linear-gradient(#f5ecd0,#e8ddb8);
+    border:4px solid #3f2811;
+    border-radius:16px;
+
+    text-align:center;
+
+    box-shadow:0 30px 60px rgba(0,0,0,.5);
+
+    transform:scale(.85);
+    opacity:0;
+
+    transition:.5s cubic-bezier(.22,.61,.36,1);
+
+}
+
+#puzzleContainer.show #puzzleBox{
+
+    transform:scale(1);
+    opacity:1;
+
+}
+
+#puzzleTitle{
+
+    font-family:"Cinzel",serif;
+    font-size:19px;
+    color:#3f2811;
+    margin-bottom:4px;
+
+}
+
+#puzzleHint{
+
+    font-size:12px;
+    color:#6b5a3f;
+    margin-bottom:16px;
+
+}
+
+#puzzleGrid{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:repeat(3,1fr);
+
+    width:280px;
+    aspect-ratio:1/1;
+
+    margin:0 auto;
+
+    border:4px solid #3a2414;
+    border-radius:6px;
+
+    overflow:hidden;
+
+    gap:2px;
+
+    background:#3a2414;
+
+}
+
+.puzzlePiece{
+
+    background-image:url("../assets/images/Sasharcy.jpg");
+    background-size:300% 300%;
+
+    cursor:pointer;
+
+    transition:filter .2s, transform .2s;
+
+}
+
+.puzzlePiece:hover{
+
+    filter:brightness(1.1);
+
+}
+
+.puzzlePiece.selected{
+
+    outline:3px solid #f2c94c;
+    outline-offset:-3px;
+    filter:brightness(1.15);
+    transform:scale(.96);
+
+}
+
+.puzzlePiece.solved{
+
+    outline:3px solid #2b7a3d;
+    outline-offset:-3px;
+
+}
+
+#closePuzzle{
+
+    position:absolute;
+    top:-16px;
+    right:-16px;
+
+    width:38px;
+    height:38px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#5c4a2f;
+    border:3px solid #f4ebd4;
+    border-radius:50%;
+
+    color:#f4ebd4;
+    font-size:20px;
+
+    cursor:pointer;
+
+    box-shadow:0 6px 14px rgba(0,0,0,.5);
+
+    transition:.25s;
+
+}
+
+#closePuzzle:hover{
+
+    background:#7a6440;
+    transform:scale(1.15) rotate(90deg);
+
+}
+@media (max-width:380px){
+
+    #puzzleGrid{
+
+        width:240px;
+
+    }
+
+}

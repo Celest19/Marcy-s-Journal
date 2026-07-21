@@ -1,0 +1,570 @@
+#musicContainer{
+
+    display:none;
+
+    position:fixed;
+    inset:0;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:120;
+
+    background:rgba(0,0,0,.65);
+
+}
+
+#musicContainer.show{
+
+    display:flex;
+
+}
+
+#musicBox{
+
+    position:relative;
+
+    width:420px;
+    max-width:85vw;
+    padding:30px;
+
+    background:linear-gradient(#f5ecd0,#e8ddb8);
+    border:4px solid #3f2811;
+    border-radius:16px;
+
+    box-shadow:0 30px 60px rgba(0,0,0,.5);
+
+    transform:scale(.85);
+    opacity:0;
+
+    transition:.5s cubic-bezier(.22,.61,.36,1);
+
+}
+
+#musicContainer.show #musicBox{
+
+    transform:scale(1);
+    opacity:1;
+
+}
+
+#musicTitle{
+
+    font-family:"Cinzel",serif;
+    font-size:20px;
+    color:#3f2811;
+    text-align:center;
+    margin-bottom:20px;
+
+}
+
+.songItem{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding:12px;
+    margin-bottom:10px;
+
+    background:rgba(255,255,255,.35);
+    border:2px solid #c9b98a;
+    border-radius:10px;
+
+    transition:.2s;
+
+}
+
+.songItem.playing{
+
+    background:rgba(255,220,150,.5);
+    border-color:#a13d3d;
+
+}
+
+.songIcon{
+
+    font-size:20px;
+    color:#8b5a2f;
+
+}
+
+.songInfo{
+
+    flex:1;
+
+}
+
+.songName{
+
+    font-family:"Patrick Hand",cursive;
+    font-size:17px;
+    color:#3d2b1c;
+
+}
+
+.songNote{
+
+    font-size:13px;
+    color:#6b5a3f;
+
+}
+
+.playBtn{
+
+    position:relative;
+
+    width:40px;
+    height:40px;
+    min-width:40px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#a13d3d;
+
+    cursor:pointer;
+
+    visibility:visible !important;
+    opacity:1 !important;
+
+    transition:background .25s, transform .25s, box-shadow .25s;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.3);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:0;
+
+}
+
+.playBtn:hover{
+
+    background:#c94d4d;
+    transform:scale(1.1);
+    box-shadow:0 6px 14px rgba(0,0,0,.4);
+
+}
+
+.iconPlay,
+.iconPause{
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+}
+
+.iconPlay{
+
+    width:0;
+    height:0;
+
+    border-style:solid;
+    border-width:8px 0 8px 13px;
+    border-color:transparent transparent transparent #f4ebd4;
+
+    margin-left:3px;
+
+}
+
+.iconPause{
+
+    display:none;
+
+    gap:4px;
+
+}
+
+.iconPause span{
+
+    width:4px;
+    height:16px;
+    background:#f4ebd4;
+    border-radius:1px;
+
+}
+
+.playBtn.is-playing .iconPlay{
+
+    display:none;
+
+}
+
+.playBtn.is-playing .iconPause{
+
+    display:flex;
+
+}
+
+.playBtn::before{
+
+    content:"";
+
+    width:0;
+    height:0;
+
+    border-style:solid;
+    border-width:8px 0 8px 13px;
+    border-color:transparent transparent transparent #f4ebd4;
+
+    margin-left:3px;
+
+    transition:.2s;
+
+}
+
+.playBtn.is-playing::before{
+
+    width:5px;
+    height:16px;
+
+    border-style:solid;
+    border-width:0;
+
+    background:#f4ebd4;
+    box-shadow:9px 0 0 #f4ebd4;
+
+    margin-left:0;
+
+}
+
+#closeMusic{
+
+    position:absolute;
+    top:-16px;
+    right:-16px;
+
+    width:38px;
+    height:38px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#5c4a2f;
+    border:3px solid #f4ebd4;
+    border-radius:50%;
+
+    color:#f4ebd4;
+    font-size:20px;
+
+    cursor:pointer;
+
+    box-shadow:0 6px 14px rgba(0,0,0,.5);
+
+    transition:.25s;
+
+}
+
+#closeMusic:hover{
+
+    background:#7a6440;
+    transform:scale(1.15) rotate(90deg);
+
+}
+#miniPlayer{
+
+    display:none;
+
+    position:fixed;
+    bottom:20px;
+    right:20px;
+
+    align-items:center;
+    justify-content:flex-start;
+    gap:12px;
+
+    padding:10px 16px 10px 18px;
+
+    background:linear-gradient(#f5ecd0,#e8ddb8);
+    border:2px solid #3f2811;
+    border-radius:30px;
+
+    box-shadow:0 10px 24px rgba(0,0,0,.4);
+
+    z-index:95;
+
+    width:260px;
+
+}
+
+#miniPlayer.show{
+
+    display:flex;
+
+}
+
+.miniPlayerIcon{
+
+    font-size:16px;
+    color:#8b5a2f;
+    flex-shrink:0;
+
+}
+
+#miniPlayerName{
+
+    font-family:"Patrick Hand",cursive;
+    font-size:14px;
+    color:#3d2b1c;
+
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+
+    flex:1;
+    min-width:0;
+
+}
+
+#miniPlayerBtn{
+
+    width:32px;
+    height:32px;
+    min-width:32px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#a13d3d;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:0;
+    margin:0;
+
+    flex-shrink:0;
+
+    visibility:visible !important;
+    opacity:1 !important;
+
+}
+
+#miniPlayerClose{
+
+    width:24px;
+    height:24px;
+    min-width:24px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:#8b5a2f;
+    font-size:14px;
+    cursor:pointer;
+
+    flex-shrink:0;
+
+    transition:.2s;
+
+}
+
+#miniPlayerClose:hover{
+
+    color:#a13d3d;
+    transform:scale(1.2);
+
+}
+#miniPlayerBtn .iconPlay{
+
+    width:0;
+    height:0;
+
+    border-style:solid;
+    border-width:6px 0 6px 10px;
+    border-color:transparent transparent transparent #f4ebd4;
+
+    margin-left:2px;
+
+}
+
+#miniPlayerBtn .iconPause{
+
+    display:none;
+    gap:3px;
+
+}
+
+#miniPlayerBtn .iconPause span{
+
+    width:3px;
+    height:12px;
+    background:#f4ebd4;
+    border-radius:1px;
+
+}
+
+#miniPlayerBtn.is-playing .iconPlay{
+
+    display:none;
+
+}
+
+#miniPlayerBtn.is-playing .iconPause{
+
+    display:flex;
+
+}
+#nextTrackBtn{
+
+    width:32px;
+    height:32px;
+    min-width:32px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#a13d3d;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:0;
+    margin:0;
+
+    flex-shrink:0;
+
+    transition:.2s;
+
+    visibility:visible !important;
+    opacity:1 !important;
+
+}
+
+#nextTrackBtn:hover{
+
+    background:#c94d4d;
+    transform:scale(1.1);
+
+}
+
+.nextIcon{
+
+    width:0;
+    height:0;
+
+    border-style:solid;
+    border-width:6px 0 6px 9px;
+    border-color:transparent transparent transparent #f4ebd4;
+
+    margin-left:2px;
+
+}
+/*====================================================
+AJUSTES RESPONSIVOS PARA EL REPRODUCTOR DE MÚSICA Y MINI PLAYER
+====================================================*/
+
+/*====================================================
+1. MINI REPRODUCTOR CENTRADO (TABLETS Y PANTALLAS INTERMEDIAS)
+====================================================*/
+@media (min-width: 769px) and (max-width: 1400px) {
+    #miniPlayer {
+        position: fixed !important;
+        bottom: 25px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 340px !important;
+        max-width: 90vw !important;
+        padding: 10px 18px !important;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: linear-gradient(#f5ecd0, #e8ddb8);
+        border: 3px solid #3f2811;
+        border-radius: 30px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+        z-index: 95;
+        box-sizing: border-box;
+    }
+
+    #miniPlayer.show {
+        display: flex !important;
+    }
+
+    #miniPlayerName {
+        font-family: "Patrick Hand", cursive;
+        font-size: 15px;
+        color: #3d2b1c;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex: 1;
+        text-align: center;
+        min-width: 0;
+    }
+}
+
+/*====================================================
+2. AJUSTES DE POSICIONAMIENTO PARA MÓVILES (MÁS ESPECÍFICO, AL FINAL)
+====================================================*/
+@media (max-width: 768px) {
+    /* Mini Reproductor abajo del todo, ocupando el ancho con margen */
+    #miniPlayer {
+        position: fixed !important;
+        bottom: 12px !important;
+        left: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        max-width: none !important;
+        padding: 8px 12px !important;
+        gap: 8px !important;
+        border-radius: 24px !important;
+        z-index: 95 !important;
+        transform: none !important; /* Asegura que no arrastre transformaciones de centrado */
+    }
+
+    #miniPlayer.show {
+        display: flex !important;
+    }
+
+    /* Diario minimizado más arriba para que no choque con el mini reproductor */
+    #journal.minimized {
+        bottom: 75px !important;
+        left: 12px !important;
+        transform: scale(0.65) !important;
+        transform-origin: bottom left !important;
+        z-index: 90 !important;
+    }
+
+    /* Cofre de logros ubicado arriba del mini reproductor a la derecha */
+    #mapContainer.show ~ #chestIcon,
+    #mapContainer.show + #chestIcon,
+    body:has(#mapContainer.show) #chestIcon {
+        bottom: 80px !important;
+        right: 12px !important;
+        width: 85px !important;
+        min-height: 95px !important;
+        z-index: 90 !important;
+    }
+}
+
+/* Pantallas extra pequeñas o dispositivos muy estrechos */
+@media (max-width: 480px) {
+    #musicBox {
+        padding: 15px 10px !important;
+    }
+
+    .songItem {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    #miniPlayer {
+        bottom: 8px !important;
+        left: 8px !important;
+        right: 8px !important;
+        padding: 6px 10px !important;
+    }
+}

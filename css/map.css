@@ -1,0 +1,368 @@
+/*====================================================
+MAPA
+====================================================*/
+*{
+    -webkit-tap-highlight-color: transparent;
+}
+#mapContainer {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #bba172;
+    opacity: 0;
+    visibility: hidden;
+    transition: 1.5s;
+    z-index: 50;
+    pointer-events: none; /* Crucial: permite clicks al libro minimizado */
+}
+
+/*==============================
+
+PAPEL
+
+===============================*/
+
+#mapPaper{
+    position: relative;
+
+    width:90vw;
+
+    max-width:1200px;
+
+    aspect-ratio:16/9;
+
+    background:#e6d1a1;
+
+    border:18px solid #8b6743;
+
+    border-radius:10px;
+
+    box-shadow:
+
+    0 25px 60px rgba(0,0,0,.45);
+
+    overflow:hidden;
+
+    transform:scale(.85);
+
+    transition:1.2s;
+
+}
+
+/*==============================
+
+IMAGEN
+
+===============================*/
+
+#mapImage{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+    user-select:none;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    transform:scale(1.05);
+
+    transition:filter .5s ease;
+
+    transition:
+
+        opacity 2s,
+
+        transform 8s;
+    
+}
+
+/*==============================
+
+ACTIVO
+
+===============================*/
+
+#mapContainer.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    pointer-events: auto;
+
+}
+
+#mapContainer.show #mapPaper{
+
+    transform:scale(1);
+
+}
+
+#mapContainer.show #mapImage{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+#hotspots{
+
+    position:absolute;
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+.hotspot{
+
+    position:absolute;
+
+    width:22px;
+    height:22px;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:rgba(255,210,120,.35);
+    border:2px solid #f4c95d;
+
+    cursor:pointer;
+
+    pointer-events:auto;
+
+    animation:hotspotPulse 2s ease-in-out infinite;
+
+    transition:.25s;
+
+}
+
+.hotspot:hover{
+
+    background:rgba(255,210,120,.65);
+    transform:translate(-50%,-50%) scale(1.35);
+
+}
+#mapStyleSwitcher {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 3px;
+
+    padding: 4px 6px;
+
+    background: rgba(58,36,20,.75);
+    border: 2px solid #d6b36b;
+    border-radius: 16px;
+
+    z-index: 50;
+
+    /* Eliminamos la altura fija estricta para que el contenedor respire y no fuerce cortes */
+    height: auto; 
+    box-sizing: border-box;
+    overflow: hidden; /* Corta cualquier micro-desbordamiento interno que active las guías */
+}
+
+.styleBtn {
+    -webkit-appearance: none;
+    appearance: none;
+
+    box-sizing: border-box;
+
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    max-width: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    outline: none !important;
+
+    background: transparent;
+
+    font-size: 0;
+    line-height: 0;
+    padding: 0;
+    margin: 0;
+
+    cursor: pointer;
+    transition: .2s;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.styleBtn::before {
+    font-size: 13px;
+    line-height: 1;
+    display: block;
+}
+
+.styleBtn[data-style="normal"]::before{ content:"☀️"; }
+.styleBtn[data-style="parchment"]::before{ content:"📜"; }
+.styleBtn[data-style="sketch"]::before{ content:"✏️"; }
+.styleBtn[data-style="night"]::before{ content:"🌙"; }
+
+.styleBtn:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+.styleBtn.active{
+
+    background:#f2c94c;
+
+}
+
+/* ===== Filtros por estilo ===== */
+
+#mapImage.style-normal{
+
+    filter:none;
+
+}
+
+#mapImage.style-parchment{
+
+    filter:sepia(.65) saturate(1.3) contrast(1.05) brightness(1.02);
+
+}
+
+#mapImage.style-sketch{
+
+    filter:grayscale(1) contrast(1.4) brightness(1.1);
+
+}
+
+#mapImage.style-night{
+
+    filter:brightness(.45) contrast(1.15) saturate(.7) hue-rotate(190deg);
+
+}
+
+@keyframes hotspotPulse{
+
+    0%,100%{ box-shadow:0 0 6px rgba(255,200,80,.5); }
+    50%{ box-shadow:0 0 16px rgba(255,200,80,.9); }
+
+}
+/* Evita el resaltado azul al tocar en móviles */
+
+.styleBtn,
+#weatherToggleBtn{
+
+    -webkit-tap-highlight-color: transparent;
+    tap-highlight-color: transparent;
+
+    outline: none;
+    user-select: none;
+
+}
+
+.styleBtn:focus,
+.styleBtn:focus-visible,
+#weatherToggleBtn:focus,
+#weatherToggleBtn:focus-visible{
+
+    outline: none;
+    box-shadow: none;
+
+}
+
+.styleBtn:active,
+#weatherToggleBtn:active{
+
+    background: rgba(255,255,255,.12);
+
+}
+@media (max-width:600px){
+
+    .hotspot{
+
+        width:18px;
+        height:18px;
+
+    }
+
+    #mapStyleSwitcher{
+
+        top:6px;
+        left:6px;
+
+        gap:2px;
+        padding:3px;
+
+    }
+
+    .styleBtn,
+    #weatherToggleBtn{
+
+        width:22px;
+        height:22px;
+        min-width:22px;
+        max-width:22px;
+
+    }
+
+    .styleBtn::before{
+
+        font-size:12px;
+
+    }
+
+}
+
+@media (max-width:380px){
+
+    .hotspot{
+
+        width:16px;
+        height:16px;
+
+    }
+
+    #mapStyleSwitcher{
+
+        top:4px;
+        left:4px;
+
+        gap:1px;
+        padding:2px;
+
+    }
+
+    .styleBtn,
+    #weatherToggleBtn{
+
+        width:20px;
+        height:20px;
+        min-width:20px;
+        max-width:20px;
+
+    }
+
+    .styleBtn::before{
+
+        font-size:11px;
+
+    }
+
+}

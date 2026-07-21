@@ -1,0 +1,212 @@
+#diceContainer{
+
+    display:none;
+
+    position:fixed;
+    inset:0;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:120;
+
+    background:rgba(0,0,0,.7);
+
+}
+
+#diceContainer.show{
+
+    display:flex;
+
+}
+
+#diceBox{
+
+    position:relative;
+
+    width:360px;
+    max-width:85vw;
+    padding:30px;
+
+    background:linear-gradient(#f5ecd0,#e8ddb8);
+    border:4px solid #3f2811;
+    border-radius:16px;
+
+    text-align:center;
+
+    box-shadow:0 30px 60px rgba(0,0,0,.5);
+
+    transform:scale(.85);
+    opacity:0;
+
+    transition:.5s cubic-bezier(.22,.61,.36,1);
+
+}
+
+#diceContainer.show #diceBox{
+
+    transform:scale(1);
+    opacity:1;
+
+}
+
+#diceTitle{
+
+    font-family:"Cinzel",serif;
+    font-size:20px;
+    color:#3f2811;
+    margin-bottom:20px;
+
+}
+
+#d20Wrap{
+
+    width:130px;
+    margin:0 auto 18px;
+
+}
+
+#d20Wrap.rolling{
+
+    animation:d20Roll .8s ease-out;
+
+}
+
+@keyframes d20Roll{
+
+    0%{ transform:rotate(0deg) scale(1); }
+    20%{ transform:rotate(140deg) scale(1.1); }
+    40%{ transform:rotate(260deg) scale(.95); }
+    60%{ transform:rotate(380deg) scale(1.08); }
+    80%{ transform:rotate(500deg) scale(.98); }
+    100%{ transform:rotate(720deg) scale(1); }
+
+}
+
+#diceResultText{
+
+    font-family:"Patrick Hand",cursive;
+    font-size:17px;
+    color:#3d2b1c;
+    min-height:50px;
+
+    margin-bottom:18px;
+
+}
+
+#diceResultText.critical{
+
+    color:#2b7a3d;
+    font-weight:bold;
+    font-size:19px;
+
+}
+
+#diceResultText.fail{
+
+    color:#a13d3d;
+    font-weight:bold;
+    font-size:19px;
+
+}
+
+#rollBtn{
+
+    padding:12px 28px;
+    background:#a13d3d;
+    color:#f4ebd4;
+    border:none;
+    border-radius:8px;
+    font-size:17px;
+    cursor:pointer;
+    transition:.2s;
+
+    visibility:visible !important;
+    opacity:1 !important;
+
+}
+
+#rollBtn:hover{
+
+    background:#c94d4d;
+    transform:translateY(-2px);
+
+}
+
+#closeDice{
+
+    position:absolute;
+    top:-16px;
+    right:-16px;
+
+    width:38px;
+    height:38px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#5c4a2f;
+    border:3px solid #f4ebd4;
+    border-radius:50%;
+
+    color:#f4ebd4;
+    font-size:20px;
+
+    cursor:pointer;
+
+    box-shadow:0 6px 14px rgba(0,0,0,.5);
+
+    transition:.25s;
+
+}
+
+#closeDice:hover{
+
+    background:#7a6440;
+    transform:scale(1.15) rotate(90deg);
+
+}
+@media (max-width:600px){
+
+    #diceBox{
+
+        width:92vw;
+        padding:22px;
+
+    }
+
+    #diceTitle{
+
+        font-size:17px;
+
+    }
+
+    #d20Wrap{
+
+        width:105px;
+
+    }
+
+    #diceResultText{
+
+        font-size:15px;
+        min-height:42px;
+
+    }
+
+    #diceResultText.critical,
+    #diceResultText.fail{
+
+        font-size:17px;
+
+    }
+
+    #rollBtn{
+
+        padding:10px 22px;
+        font-size:15px;
+
+    }
+
+}
