@@ -17,14 +17,12 @@ const closeScroll = document.getElementById("closeScroll");
 //========================
 // LOGROS (con persistencia)
 //========================
-// NOTA: "campfire" ya NO va aquí. Antes generaba un candado
-// circular: la fogata pedía el cofre desbloqueado, el cofre
-// pedía los 13 logros, y "campfire" (el 13o) solo se podía
-// completar... entrando a la fogata. Imposible de resolver.
-//
-// Ahora: estos 12 logros desbloquean el ACCESO a la fogata.
-// Escuchar la historia final (dentro de la fogata) es el
-// paso 13, y ese es el que realmente abre el cofre.
+// "campfire" SÍ está aquí, como logro #13. Pero para poder
+// ENTRAR a la fogata solo hacen falta los otros 12 (ver
+// otherAchievementsComplete()) — así se evita el candado
+// circular de antes, donde el cofre pedía los 13 logros
+// pero "campfire" solo se podía lograr entrando a la fogata,
+// que a su vez pedía el cofre ya desbloqueado.
 
 const savedAchievements = JSON.parse(localStorage.getItem("amphibia-achievements"));
 
@@ -41,12 +39,9 @@ const achievements = savedAchievements || {
     bessie: false,
     curio: false,
     firefly: false,
+    campfire: false,
 };
 
-const TOTAL_STEPS = Object.keys(achievements).length + 1; // 12 logros + escuchar la historia = 13
-
-let campfireAccessible = localStorage.getItem("amphibia-campfire-access") === "true";
-let storyHeard = localStorage.getItem("amphibia-story-heard") === "true";
 let chestUnlocked = localStorage.getItem("amphibia-chest") === "true";
 
 // Mensaje mientras el cofre sigue bloqueado
@@ -84,23 +79,22 @@ let scrollTypingTimeout = null;
 
 function updateProgress(){
 
-    const unlockedAchievements =
+    const unlocked =
         Object.values(achievements)
         .filter(a=>a).length;
 
-    const unlocked = unlockedAchievements + (storyHeard ? 1 : 0);
+    const total =
+        Object.keys(achievements).length;
 
     achievementCounter.textContent =
-        unlocked + "/" + TOTAL_STEPS;
+        unlocked + "/" + total;
 
     progressFill.style.width =
-        (unlocked/TOTAL_STEPS*100)+"%";
+        (unlocked/total*100)+"%";
 
 }
 
 function unlockAchievement(id,title){
-
-    if(!(id in achievements)) return; // ignora ids que ya no existen (como "campfire")
 
     if(achievements[id]) return;
 
@@ -112,7 +106,7 @@ function unlockAchievement(id,title){
 
     showAchievement(title);
 
-    checkCampfireAccess();
+    checkChest();
 
 }
 function showAchievement(title){
@@ -131,42 +125,34 @@ function showAchievement(title){
 
 
 //========================
-// REVISAR ACCESO A LA FOGATA (12 logros)
+// ¿SE PUEDE ENTRAR A LA FOGATA? (solo los otros 12, sin contar "campfire")
 //========================
 
-function checkCampfireAccess(){
+function otherAchievementsComplete(){
 
-    const completed = Object.values(achievements).every(a => a);
-
-    if(completed && !campfireAccessible){
-
-        campfireAccessible = true;
-        localStorage.setItem("amphibia-campfire-access", "true");
-
-        showAchievement("La fogata final puede encenderse...");
-    }
+    return Object.keys(achievements)
+        .filter(key => key !== "campfire")
+        .every(key => achievements[key]);
 
 }
 
 
 //========================
-// DESBLOQUEAR EL COFRE (paso 13 = escuchar la historia)
+// REVISAR EL COFRE (los 13, incluyendo "campfire")
 //========================
 
-function unlockFinalChest(){
+function checkChest(){
 
-    if(chestUnlocked) return;
+    const completed = Object.values(achievements).every(a => a);
 
-    storyHeard = true;
-    localStorage.setItem("amphibia-story-heard", "true");
+    if(completed && !chestUnlocked){
 
-    chestUnlocked = true;
-    localStorage.setItem("amphibia-chest", "true");
+        chestUnlocked = true;
+        localStorage.setItem("amphibia-chest", "true");
 
-    updateProgress();
-
-    showAchievement("El Cofre Antiguo se ha desbloqueado");
-    chestIcon.classList.add("glow");
+        showAchievement("El Cofre Antiguo se ha desbloqueado");
+        chestIcon.classList.add("glow");
+    }
 
 }
 

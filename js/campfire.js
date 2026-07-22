@@ -29,8 +29,8 @@ let musicWasPlayingBeforeCampfire = false;
 
 function openCampfire() {
 
-    // Ahora depende de los 12 logros (campfireAccessible), NO del cofre final
-    if (typeof campfireAccessible !== "undefined" && !campfireAccessible) {
+    // Solo pide los otros 12 logros, no el cofre final (que incluye a "campfire")
+    if (typeof otherAchievementsComplete === "function" && !otherAchievementsComplete()) {
         mapContainer.classList.remove("show");
         chestIcon.classList.remove("show");
         openScroll(lockedMessage);
@@ -85,9 +85,10 @@ function typeStory() {
     } else {
         hearStoryBtn.style.display = "none";
 
-        // Este es el paso 13: escuchar la historia completa desbloquea el cofre
-        if (typeof unlockFinalChest === "function") {
-            unlockFinalChest();
+        // Logro #13: escuchar la historia completa. Con los otros 12 ya
+        // hechos, esto completa el objeto entero y checkChest() abre el cofre.
+        if (typeof unlockAchievement === "function") {
+            unlockAchievement("campfire", "Escuchaste la última historia");
         }
     }
 }
