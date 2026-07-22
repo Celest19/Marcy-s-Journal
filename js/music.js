@@ -5,7 +5,7 @@ const miniPlayer = document.getElementById("miniPlayer");
 const miniPlayerName = document.getElementById("miniPlayerName");
 const miniPlayerBtn = document.getElementById("miniPlayerBtn");
 const miniPlayerClose = document.getElementById("miniPlayerClose");
-const INTRO_THEME_SRC = "./assets/audio/amphibia-intro.mp3";
+const INTRO_THEME_SRC = "./assets/audio/1 Hour - Theme Song 🎶 - Amphibia - Sound Royalty Freedom (128k).mp3";
 const INTRO_THEME_NAME = "Tema de Amphibia";
 
 function playIntroTheme() {

@@ -28,7 +28,9 @@ let storyTyping = null;
 let musicWasPlayingBeforeCampfire = false;
 
 function openCampfire() {
-    if (typeof chestUnlocked !== "undefined" && !chestUnlocked) {
+
+    // Ahora depende de los 12 logros (campfireAccessible), NO del cofre final
+    if (typeof campfireAccessible !== "undefined" && !campfireAccessible) {
         mapContainer.classList.remove("show");
         chestIcon.classList.remove("show");
         openScroll(lockedMessage);
@@ -82,6 +84,11 @@ function typeStory() {
         storyTyping = setTimeout(typeStory, 35);
     } else {
         hearStoryBtn.style.display = "none";
+
+        // Este es el paso 13: escuchar la historia completa desbloquea el cofre
+        if (typeof unlockFinalChest === "function") {
+            unlockFinalChest();
+        }
     }
 }
 
