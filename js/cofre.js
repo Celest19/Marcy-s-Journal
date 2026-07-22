@@ -242,3 +242,4 @@ updateProgress();
 if (chestUnlocked) {
     chestIcon.classList.add("glow");
 }
+//if(checkChest){};//
