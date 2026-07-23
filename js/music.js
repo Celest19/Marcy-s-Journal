@@ -112,9 +112,10 @@ miniPlayerBtn.addEventListener("click", () => {
 
 miniPlayerClose.addEventListener("click", (e) => {
     e.stopPropagation();
+
     audioPlayer.pause();
     audioPlayer.currentTime = 0;
-    miniPlayer.classList.remove("show");
+    audioPlayer.play();
 
     document.querySelectorAll(".songItem").forEach(s => {
         s.classList.remove("playing");
